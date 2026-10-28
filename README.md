@@ -1,4 +1,4 @@
-# Algorithms for Johanness' Master's Thesis at AIMS
+# Algorithms for Johanness' Master's Thesis
 Uses `pysnoop`.
 Run your trace by importing :
 ```python
