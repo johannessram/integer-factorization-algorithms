@@ -1,0 +1,43 @@
+Source path:... /home/johanness/Documents/Project/Codes/pollards_p_1.py
+Starting var:.. m = 1441
+Starting var:.. B = 9
+22:13:37.420508 call         6 def pollard_p1(m, B):
+22:13:37.421136 line         7     primes = sieve.primerange(2, B)
+New var:....... primes = <generator object Sieve.primerange at 0x7ebcabcbd030>
+22:13:37.421253 line         9     a = 2
+New var:....... a = 2
+22:13:37.421405 line        11     for r in primes:
+New var:....... r = 2
+22:13:37.422000 line        12         e = floor(log(B, r))
+New var:....... e = 3
+22:13:37.422260 line        13         print(a, r, e, '...', a**(r**e) % m)
+22:13:37.422465 line        14         a = a**(r**e) % m
+Modified var:.. a = 256
+22:13:37.422643 line        11     for r in primes:
+Modified var:.. r = 3
+22:13:37.422822 line        12         e = floor(log(B, r))
+Modified var:.. e = 2
+22:13:37.422991 line        13         print(a, r, e, '...', a**(r**e) % m)
+22:13:37.423143 line        14         a = a**(r**e) % m
+Modified var:.. a = 1313
+22:13:37.423267 line        11     for r in primes:
+Modified var:.. r = 5
+22:13:37.423431 line        12         e = floor(log(B, r))
+Modified var:.. e = 1
+22:13:37.423620 line        13         print(a, r, e, '...', a**(r**e) % m)
+22:13:37.423785 line        14         a = a**(r**e) % m
+Modified var:.. a = 243
+22:13:37.423900 line        11     for r in primes:
+Modified var:.. r = 7
+22:13:37.424048 line        12         e = floor(log(B, r))
+22:13:37.424228 line        13         print(a, r, e, '...', a**(r**e) % m)
+22:13:37.424321 line        14         a = a**(r**e) % m
+Modified var:.. a = 342
+22:13:37.424429 line        11     for r in primes:
+22:13:37.424703 line        16     d = gcd(a - 1, m)
+New var:....... d = 11
+22:13:37.424853 line        18     if 1 < d < m:
+22:13:37.425027 line        19         return d
+22:13:37.425139 return      19         return d
+Return value:.. 11
+Elapsed time: 00:00:00.004894

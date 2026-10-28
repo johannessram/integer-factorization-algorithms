@@ -1,0 +1,42 @@
+Source path:... /home/johanness/Documents/Project/Codes/pollards-rho.py
+Starting var:.. m = 731
+Starting var:.. seed = 2
+Starting var:.. f = <function f at 0x7e3fd4c827a0>
+20:50:02.331625 call         9 def pollards_rho(m, seed, f):
+20:50:02.332312 line        10     x = seed
+New var:....... x = 2
+20:50:02.332444 line        11     y = seed
+New var:....... y = 2
+20:50:02.332653 line        12     p = 1
+New var:....... p = 1
+20:50:02.332801 line        14     while p == 1:
+20:50:02.332970 line        15         x = f(x, m)
+Modified var:.. x = 6
+20:50:02.333085 line        16         y = f(f(y, m), m)
+Modified var:.. y = 38
+20:50:02.333256 line        17         p = gcd(x - y, m)
+20:50:02.333413 line        14     while p == 1:
+20:50:02.333527 line        15         x = f(x, m)
+Modified var:.. x = 38
+20:50:02.333642 line        16         y = f(f(y, m), m)
+Modified var:.. y = 258
+20:50:02.333820 line        17         p = gcd(x - y, m)
+20:50:02.333978 line        14     while p == 1:
+20:50:02.334099 line        15         x = f(x, m)
+Modified var:.. x = 715
+20:50:02.334181 line        16         y = f(f(y, m), m)
+Modified var:.. y = 565
+20:50:02.334339 line        17         p = gcd(x - y, m)
+20:50:02.334488 line        14     while p == 1:
+20:50:02.334572 line        15         x = f(x, m)
+Modified var:.. x = 258
+20:50:02.334698 line        16         y = f(f(y, m), m)
+Modified var:.. y = 156
+20:50:02.334937 line        17         p = gcd(x - y, m)
+Modified var:.. p = 17
+20:50:02.335093 line        14     while p == 1:
+20:50:02.335257 line        19     if p == m:
+20:50:02.335395 line        22         return p
+20:50:02.335701 return      22         return p
+Return value:.. 17
+Elapsed time: 00:00:00.004457

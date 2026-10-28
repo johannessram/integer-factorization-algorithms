@@ -1,0 +1,266 @@
+Source path:... /home/johanness/Documents/Project/Codes/dixon.py
+Starting var:.. m = 77
+Starting var:.. B = 5
+Starting var:.. L = [8, 11, 13, 16, 17, 19]
+00:51:59.721075 call       149 def dixons_algorithm(m, B, L=None):
+00:51:59.722248 line       178     P = list(
+00:51:59.722329 line       179         primerange(2, B + 1)
+00:51:59.722404 line       178     P = list(
+New var:....... P = [2, 3, 5]
+00:51:59.722715 line       182     if not P:
+00:51:59.722833 line       185     count_of_primes = len(P)
+New var:....... count_of_primes = 3
+00:51:59.722944 line       191     if L is None:
+00:51:59.723075 line       201     Z = []
+New var:....... Z = []
+00:51:59.723166 line       202     E = []
+New var:....... E = []
+00:51:59.723296 line       209     l = L[0]
+New var:....... l = 8
+00:51:59.723431 line       210     L = L[1:]
+Modified var:.. L = [11, 13, 16, 17, 19]
+00:51:59.723555 line       218         len(Z) <= count_of_primes
+00:51:59.723690 line       219         and l != "END_TOKEN"
+00:51:59.723770 line       227             l * l
+00:51:59.723861 line       228         ) % m
+00:51:59.723950 line       226         residue = (
+New var:....... residue = 64
+00:51:59.724037 line       234         exponent_vector = is_B_smooth(
+00:51:59.724164 line       235             B,
+00:51:59.724243 line       236             residue
+00:51:59.724322 line       234         exponent_vector = is_B_smooth(
+New var:....... exponent_vector = [6, 0, 0]
+00:51:59.724456 line       239         if exponent_vector is not None:
+00:51:59.724581 line       245             Z.append(l)
+Modified var:.. Z = [8]
+00:51:59.724664 line       251             E.append(
+00:51:59.724792 line       252                 exponent_vector
+00:51:59.724873 line       251             E.append(
+Modified var:.. E = [[6, 0, 0]]
+00:51:59.724953 line       259         if L:
+00:51:59.725081 line       260             l = L[0]
+Modified var:.. l = 11
+00:51:59.725164 line       261             L = L[1:]
+Modified var:.. L = [13, 16, 17, 19]
+00:51:59.725292 line       218         len(Z) <= count_of_primes
+00:51:59.725424 line       219         and l != "END_TOKEN"
+00:51:59.725513 line       227             l * l
+00:51:59.725593 line       228         ) % m
+00:51:59.725673 line       226         residue = (
+Modified var:.. residue = 44
+00:51:59.725752 line       234         exponent_vector = is_B_smooth(
+00:51:59.725878 line       235             B,
+00:51:59.725958 line       236             residue
+00:51:59.726058 line       234         exponent_vector = is_B_smooth(
+Modified var:.. exponent_vector = None
+00:51:59.726172 line       239         if exponent_vector is not None:
+00:51:59.726297 line       259         if L:
+00:51:59.726379 line       260             l = L[0]
+Modified var:.. l = 13
+00:51:59.726471 line       261             L = L[1:]
+Modified var:.. L = [16, 17, 19]
+00:51:59.726604 line       218         len(Z) <= count_of_primes
+00:51:59.726730 line       219         and l != "END_TOKEN"
+00:51:59.726811 line       227             l * l
+00:51:59.726891 line       228         ) % m
+00:51:59.726971 line       226         residue = (
+Modified var:.. residue = 15
+00:51:59.727051 line       234         exponent_vector = is_B_smooth(
+00:51:59.727175 line       235             B,
+00:51:59.727255 line       236             residue
+00:51:59.727334 line       234         exponent_vector = is_B_smooth(
+Modified var:.. exponent_vector = [0, 1, 1]
+00:51:59.727450 line       239         if exponent_vector is not None:
+00:51:59.727543 line       245             Z.append(l)
+Modified var:.. Z = [8, 13]
+00:51:59.727594 line       251             E.append(
+00:51:59.727666 line       252                 exponent_vector
+00:51:59.727712 line       251             E.append(
+Modified var:.. E = [[6, 0, 0], [0, 1, 1]]
+00:51:59.727761 line       259         if L:
+00:51:59.727833 line       260             l = L[0]
+Modified var:.. l = 16
+00:51:59.727878 line       261             L = L[1:]
+Modified var:.. L = [17, 19]
+00:51:59.727949 line       218         len(Z) <= count_of_primes
+00:51:59.728019 line       219         and l != "END_TOKEN"
+00:51:59.728075 line       227             l * l
+00:51:59.728122 line       228         ) % m
+00:51:59.728165 line       226         residue = (
+Modified var:.. residue = 25
+00:51:59.728208 line       234         exponent_vector = is_B_smooth(
+00:51:59.728273 line       235             B,
+00:51:59.728317 line       236             residue
+00:51:59.728359 line       234         exponent_vector = is_B_smooth(
+Modified var:.. exponent_vector = [0, 0, 2]
+00:51:59.728431 line       239         if exponent_vector is not None:
+00:51:59.728505 line       245             Z.append(l)
+Modified var:.. Z = [8, 13, 16]
+00:51:59.728551 line       251             E.append(
+00:51:59.728616 line       252                 exponent_vector
+00:51:59.728660 line       251             E.append(
+Modified var:.. E = [[6, 0, 0], [0, 1, 1], [0, 0, 2]]
+00:51:59.728704 line       259         if L:
+00:51:59.728769 line       260             l = L[0]
+Modified var:.. l = 17
+00:51:59.728813 line       261             L = L[1:]
+Modified var:.. L = [19]
+00:51:59.728876 line       218         len(Z) <= count_of_primes
+00:51:59.728942 line       219         and l != "END_TOKEN"
+00:51:59.728985 line       227             l * l
+00:51:59.729028 line       228         ) % m
+00:51:59.729070 line       226         residue = (
+Modified var:.. residue = 58
+00:51:59.729113 line       234         exponent_vector = is_B_smooth(
+00:51:59.729178 line       235             B,
+00:51:59.729220 line       236             residue
+00:51:59.729262 line       234         exponent_vector = is_B_smooth(
+Modified var:.. exponent_vector = None
+00:51:59.729326 line       239         if exponent_vector is not None:
+00:51:59.729395 line       259         if L:
+00:51:59.729447 line       260             l = L[0]
+Modified var:.. l = 19
+00:51:59.729492 line       261             L = L[1:]
+Modified var:.. L = []
+00:51:59.729557 line       218         len(Z) <= count_of_primes
+00:51:59.729623 line       219         and l != "END_TOKEN"
+00:51:59.729667 line       227             l * l
+00:51:59.729710 line       228         ) % m
+00:51:59.729752 line       226         residue = (
+Modified var:.. residue = 53
+00:51:59.729794 line       234         exponent_vector = is_B_smooth(
+00:51:59.729857 line       235             B,
+00:51:59.729900 line       236             residue
+00:51:59.729941 line       234         exponent_vector = is_B_smooth(
+00:51:59.730004 line       239         if exponent_vector is not None:
+00:51:59.730050 line       259         if L:
+00:51:59.730093 line       263             l = "END_TOKEN"
+Modified var:.. l = 'END_TOKEN'
+00:51:59.730135 line       218         len(Z) <= count_of_primes
+00:51:59.730201 line       219         and l != "END_TOKEN"
+00:51:59.730246 line       269     if not Z:
+00:51:59.730288 line       276     S = reduce_list_mod_2(E)
+New var:....... S = array([[0, 0, 0],       [0, 1, 1],       [0, 0, 0]])
+00:51:59.730371 line       282     dependencies = find_dependencies_mod_2(S)
+New var:....... dependencies = [array([0]), array([2]), array([0, 2])]
+00:51:59.731203 line       284     if not dependencies:
+00:51:59.731423 line       301     for F_indices in dependencies:
+New var:....... F_indices = array([0])
+00:51:59.731587 line       307         F = get_exponents_corresponding_to_indices(
+00:51:59.731787 line       308             F_indices,
+00:51:59.731958 line       309             E
+00:51:59.732124 line       307         F = get_exponents_corresponding_to_indices(
+New var:....... F = [[6, 0, 0]]
+00:51:59.732319 line       316         W = get_roots_corresponding_to_exponent(
+00:51:59.732561 line       317             F_indices,
+00:51:59.732736 line       318             Z
+00:51:59.732910 line       316         W = get_roots_corresponding_to_exponent(
+New var:....... W = [8]
+00:51:59.733087 line       330             for j in range(count_of_primes)
+00:51:59.733286 line       325         new_exponents = [
+00:51:59.733475 line       330             for j in range(count_of_primes)
+New var:....... j = 0
+00:51:59.733645 line       326             sum(
+00:51:59.733838 line       328                 for exponent_vector in F
+00:51:59.734013 line       326             sum(
+00:51:59.734177 line       329             ) // 2
+00:51:59.734335 line       326             sum(
+00:51:59.734507 line       330             for j in range(count_of_primes)
+Modified var:.. j = 1
+00:51:59.734663 line       326             sum(
+00:51:59.734845 line       328                 for exponent_vector in F
+00:51:59.735004 line       326             sum(
+00:51:59.735164 line       329             ) // 2
+00:51:59.735321 line       326             sum(
+00:51:59.735487 line       330             for j in range(count_of_primes)
+Modified var:.. j = 2
+00:51:59.735648 line       326             sum(
+00:51:59.735829 line       328                 for exponent_vector in F
+00:51:59.735986 line       326             sum(
+00:51:59.736143 line       329             ) // 2
+00:51:59.736298 line       326             sum(
+00:51:59.736470 line       330             for j in range(count_of_primes)
+00:51:59.736626 line       325         new_exponents = [
+New var:....... new_exponents = [3, 0, 0]
+00:51:59.736781 line       337         x = product_modulo_m(
+00:51:59.736963 line       338             W,
+00:51:59.737120 line       339             m
+00:51:59.737283 line       337         x = product_modulo_m(
+New var:....... x = 8
+00:51:59.737449 line       346         y = exponent_by_group(
+00:51:59.737633 line       347             P,
+00:51:59.737790 line       348             new_exponents,
+00:51:59.737946 line       349             m
+00:51:59.738102 line       346         y = exponent_by_group(
+New var:....... y = 8
+00:51:59.738267 line       364         g = math.gcd(
+00:51:59.738459 line       365             x - y,
+00:51:59.738619 line       366             m
+00:51:59.738773 line       364         g = math.gcd(
+New var:....... g = 77
+00:51:59.738934 line       369         if 1 < g < m:
+00:51:59.739120 line       372         g = math.gcd(
+00:51:59.739289 line       373             x + y,
+00:51:59.739458 line       374             m
+00:51:59.739636 line       372         g = math.gcd(
+Modified var:.. g = 1
+00:51:59.739797 line       377         if 1 < g < m:
+00:51:59.739982 line       301     for F_indices in dependencies:
+Modified var:.. F_indices = array([2])
+00:51:59.740149 line       307         F = get_exponents_corresponding_to_indices(
+00:51:59.740337 line       308             F_indices,
+00:51:59.740508 line       309             E
+00:51:59.740702 line       307         F = get_exponents_corresponding_to_indices(
+Modified var:.. F = [[0, 0, 2]]
+00:51:59.740881 line       316         W = get_roots_corresponding_to_exponent(
+00:51:59.741064 line       317             F_indices,
+00:51:59.741231 line       318             Z
+00:51:59.741387 line       316         W = get_roots_corresponding_to_exponent(
+Modified var:.. W = [16]
+00:51:59.741558 line       330             for j in range(count_of_primes)
+00:51:59.741744 line       325         new_exponents = [
+00:51:59.741904 line       330             for j in range(count_of_primes)
+New var:....... j = 0
+00:51:59.742063 line       326             sum(
+00:51:59.742256 line       328                 for exponent_vector in F
+00:51:59.742427 line       326             sum(
+00:51:59.742594 line       329             ) // 2
+00:51:59.742757 line       326             sum(
+00:51:59.742917 line       330             for j in range(count_of_primes)
+Modified var:.. j = 1
+00:51:59.743077 line       326             sum(
+00:51:59.743263 line       328                 for exponent_vector in F
+00:51:59.743431 line       326             sum(
+00:51:59.743597 line       329             ) // 2
+00:51:59.743758 line       326             sum(
+00:51:59.743917 line       330             for j in range(count_of_primes)
+Modified var:.. j = 2
+00:51:59.744075 line       326             sum(
+00:51:59.744260 line       328                 for exponent_vector in F
+00:51:59.744424 line       326             sum(
+00:51:59.744586 line       329             ) // 2
+00:51:59.744744 line       326             sum(
+00:51:59.744906 line       330             for j in range(count_of_primes)
+00:51:59.745065 line       325         new_exponents = [
+Modified var:.. new_exponents = [0, 0, 1]
+00:51:59.745226 line       337         x = product_modulo_m(
+00:51:59.745408 line       338             W,
+00:51:59.745577 line       339             m
+00:51:59.745733 line       337         x = product_modulo_m(
+Modified var:.. x = 16
+00:51:59.745893 line       346         y = exponent_by_group(
+00:51:59.746077 line       347             P,
+00:51:59.746237 line       348             new_exponents,
+00:51:59.746393 line       349             m
+00:51:59.746560 line       346         y = exponent_by_group(
+Modified var:.. y = 5
+00:51:59.746721 line       364         g = math.gcd(
+00:51:59.746907 line       365             x - y,
+00:51:59.747066 line       366             m
+00:51:59.747223 line       364         g = math.gcd(
+Modified var:.. g = 11
+00:51:59.747381 line       369         if 1 < g < m:
+00:51:59.747572 line       370             return g
+00:51:59.747730 return     370             return g
+Return value:.. 11
+Elapsed time: 00:00:00.026905

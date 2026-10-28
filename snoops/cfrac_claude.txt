@@ -1,0 +1,100 @@
+Source path:... /home/johanness/Documents/Project/Codes/cfrac_claude.py
+Starting var:.. m = 1649
+Starting var:.. B = 13
+15:05:01.973807 call       138 def cfrac_factor(m, B):
+15:05:01.974901 line       140     if m < 4 or m % 2 == 0:
+15:05:01.975053 line       142     if isqrt(m) ** 2 == m:
+15:05:01.975168 line       145     P = sieve_of_eratosthenes(B)
+New var:....... P = [2, 3, 5, 7, 11, 13]
+15:05:01.976175 line       146     if not P:
+15:05:01.976371 line       148     count_of_primes = len(P)
+New var:....... count_of_primes = 6
+15:05:01.976533 line       150     Z, E = find_B_smooth_continued_fraction(B, P, count_of_primes, m)
+New var:....... Z = [40, 41, 81, 203, 934, 422, 207, 199]
+New var:....... E = [[1, 0, 0, 0, 2, 0, 0], [0, 5, 0, 0, 0, 0, 0], [...0], [1, 0, 0, 2, 0, 0, 0], [0, 0, 0, 2, 0, 0, 0]]
+15:05:01.976809 line       151     if not Z or len(Z) <= count_of_primes:
+15:05:01.977061 line       154     S = reduce_list_mod_2(E)
+New var:....... S = [[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [...0], [1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 0]]
+15:05:01.977182 line       156     for F in find_dependant_subsets_mod_2(S):   # try each dependency until one works
+New var:....... F = [0, 3]
+15:05:01.977418 line       157         W = [Z[i] for i in F]
+New var:....... i = 0
+15:05:01.977627 line       157         W = [Z[i] for i in F]
+Modified var:.. i = 3
+15:05:01.977855 line       157         W = [Z[i] for i in F]
+New var:....... W = [40, 203]
+15:05:01.978066 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+New var:....... j = 0
+15:05:01.978239 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 1
+15:05:01.978441 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 2
+15:05:01.978613 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 3
+15:05:01.978826 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 4
+15:05:01.979017 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 5
+15:05:01.979206 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+Modified var:.. j = 6
+15:05:01.979390 line       158         total = [sum(E[i][j] for i in F) for j in range(len(P) + 1)]
+New var:....... total = [2, 4, 0, 0, 2, 0, 0]
+15:05:01.979586 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+New var:....... t = 2
+15:05:01.979768 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+Modified var:.. t = 4
+15:05:01.979980 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+Modified var:.. t = 0
+15:05:01.980185 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+15:05:01.980334 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+Modified var:.. t = 2
+15:05:01.980490 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+Modified var:.. t = 0
+15:05:01.980640 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+15:05:01.980857 line       159         new_exponents = [t // 2 for t in total]  # every total is even by construction
+New var:....... new_exponents = [1, 2, 0, 0, 1, 0, 0]
+15:05:01.980987 line       161         x = 1
+New var:....... x = 1
+15:05:01.981170 line       162         for w in W:
+New var:....... w = 40
+15:05:01.981361 line       163             x = (x * w) % m
+Modified var:.. x = 40
+15:05:01.981538 line       162         for w in W:
+Modified var:.. w = 203
+15:05:01.981736 line       163             x = (x * w) % m
+Modified var:.. x = 1524
+15:05:01.981923 line       162         for w in W:
+15:05:01.982251 line       164         y = 1
+New var:....... y = 1
+15:05:01.982452 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+New var:....... p = 2
+New var:....... e = 2
+15:05:01.982805 line       166             y = (y * pow(p, e, m)) % m
+Modified var:.. y = 4
+15:05:01.983156 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+Modified var:.. p = 3
+Modified var:.. e = 0
+15:05:01.983387 line       166             y = (y * pow(p, e, m)) % m
+15:05:01.983659 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+Modified var:.. p = 5
+15:05:01.983798 line       166             y = (y * pow(p, e, m)) % m
+15:05:01.984055 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+Modified var:.. p = 7
+Modified var:.. e = 1
+15:05:01.984184 line       166             y = (y * pow(p, e, m)) % m
+Modified var:.. y = 28
+15:05:01.984411 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+Modified var:.. p = 11
+Modified var:.. e = 0
+15:05:01.984592 line       166             y = (y * pow(p, e, m)) % m
+15:05:01.984803 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+Modified var:.. p = 13
+15:05:01.984972 line       166             y = (y * pow(p, e, m)) % m
+15:05:01.985126 line       165         for p, e in zip(P, new_exponents[1:]):   # skip the sign column: (-1)^even = 1
+15:05:01.985274 line       168         for g in (gcd(x + y, m), gcd(x - y, m)):
+New var:....... g = 97
+15:05:01.985381 line       169             if 1 < g < m:
+15:05:01.985586 line       170                 return g
+15:05:01.985708 return     170                 return g
+Return value:.. 97
+Elapsed time: 00:00:00.012699

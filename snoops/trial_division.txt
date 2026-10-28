@@ -1,0 +1,83 @@
+Source path:... /home/johanness/Documents/Project/Codes/trial-division.py
+Starting var:.. N = 49
+20:15:54.122455 call         8 def TrialDivision(N):
+20:15:54.123155 line        12     i = 2
+New var:....... i = 2
+20:15:54.123277 line        16     k = int(N ** 0.5)
+New var:....... k = 7
+20:15:54.123493 line        20     while(i<= k):
+20:15:54.123662 line        25         if(N % i == 0):
+20:15:54.123761 line        27         i += 1
+Modified var:.. i = 3
+20:15:54.123862 line        20     while(i<= k):
+20:15:54.124042 line        25         if(N % i == 0):
+20:15:54.124146 line        27         i += 1
+Modified var:.. i = 4
+20:15:54.124248 line        20     while(i<= k):
+20:15:54.124408 line        25         if(N % i == 0):
+20:15:54.124527 line        27         i += 1
+Modified var:.. i = 5
+20:15:54.124630 line        20     while(i<= k):
+20:15:54.124786 line        25         if(N % i == 0):
+20:15:54.124882 line        27         i += 1
+Modified var:.. i = 6
+20:15:54.124979 line        20     while(i<= k):
+20:15:54.125134 line        25         if(N % i == 0):
+20:15:54.125233 line        27         i += 1
+Modified var:.. i = 7
+20:15:54.125343 line        20     while(i<= k):
+20:15:54.125540 line        25         if(N % i == 0):
+20:15:54.125643 line        26             return 0
+20:15:54.125738 return      26             return 0
+Return value:.. 0
+Elapsed time: 00:00:00.003579
+Source path:... /home/johanness/Documents/Project/Codes/trial-division.py
+Starting var:.. m = 303
+20:21:40.019941 call         6 def find_prime_factor(m):
+20:21:40.020333 line         7     prime_factor = m
+New var:....... prime_factor = 303
+20:21:40.020456 line         8     max_possible_factor = sqrt(m)
+New var:....... max_possible_factor = 17.406895185529212
+20:21:40.020634 line         9     i = 2
+New var:....... i = 2
+20:21:40.020805 line        11     while i <= max_possible_factor and prime_factor == m:
+20:21:40.021007 line        12         if m % i == 0:
+20:21:40.021122 line        14         i += 1
+Modified var:.. i = 3
+20:21:40.021214 line        11     while i <= max_possible_factor and prime_factor == m:
+20:21:40.021378 line        12         if m % i == 0:
+20:21:40.021534 line        13             prime_factor = i
+Modified var:.. prime_factor = 3
+20:21:40.021638 line        14         i += 1
+Modified var:.. i = 4
+20:21:40.021790 line        11     while i <= max_possible_factor and prime_factor == m:
+20:21:40.021919 line        16     if prime_factor == m:
+20:21:40.022016 line        19         return prime_factor
+20:21:40.022097 return      19         return prime_factor
+Return value:.. 3
+Elapsed time: 00:00:00.002409
+Source path:... /home/johanness/Documents/Project/Codes/trial-division.py
+Starting var:.. m = 303
+20:25:52.509853 call         6 def find_prime_factor(m):
+20:25:52.510245 line         7     prime_factor = m
+New var:....... prime_factor = 303
+20:25:52.510343 line         8     max_possible_factor = sqrt(m)
+New var:....... max_possible_factor = 17.406895185529212
+20:25:52.510510 line         9     i = 2
+New var:....... i = 2
+20:25:52.510790 line        11     while i <= max_possible_factor and prime_factor == m:
+20:25:52.511046 line        12         if m % i == 0:
+20:25:52.511136 line        14         i += 1
+Modified var:.. i = 3
+20:25:52.511248 line        11     while i <= max_possible_factor and prime_factor == m:
+20:25:52.511382 line        12         if m % i == 0:
+20:25:52.511479 line        13             prime_factor = i
+Modified var:.. prime_factor = 3
+20:25:52.511578 line        14         i += 1
+Modified var:.. i = 4
+20:25:52.511733 line        11     while i <= max_possible_factor and prime_factor == m:
+20:25:52.511880 line        16     if prime_factor == m:
+20:25:52.511959 line        19         return prime_factor
+20:25:52.512040 return      19         return prime_factor
+Return value:.. 3
+Elapsed time: 00:00:00.002417

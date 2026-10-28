@@ -1,0 +1,488 @@
+Source path:... /home/johanness/Documents/Project/Codes/quadratic_sieve.py
+Starting var:.. n = 9379
+Starting var:.. B = 100
+Starting var:.. M = None
+Starting var:.. max_doublings = 4
+12:14:25.423776 call       146 def quadratic_sieve(n, B, M=None, max_doublings=4):
+12:14:25.424607 line       153     if n < 4 or n % 2 == 0:
+12:14:25.424717 line       155     if isqrt(n) ** 2 == n:
+12:14:25.424863 line       158     factor_base = build_factor_base(n, B)
+New var:....... factor_base = [(2, 1), (3, 1), (5, 3), (23, 8), (41, 20), (59, 36), (61, 31), (73, 53), (89, 52)]
+12:14:25.425125 line       159     if not factor_base:
+12:14:25.425285 line       161     primes = [p for p, _ in factor_base]
+New var:....... p = 2
+New var:....... _ = 1
+12:14:25.425381 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 3
+12:14:25.425646 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 5
+Modified var:.. _ = 3
+12:14:25.425808 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 23
+Modified var:.. _ = 8
+12:14:25.426007 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 41
+Modified var:.. _ = 20
+12:14:25.426201 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 59
+Modified var:.. _ = 36
+12:14:25.426390 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 61
+Modified var:.. _ = 31
+12:14:25.426639 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 73
+Modified var:.. _ = 53
+12:14:25.426831 line       161     primes = [p for p, _ in factor_base]
+Modified var:.. p = 89
+Modified var:.. _ = 52
+12:14:25.427042 line       161     primes = [p for p, _ in factor_base]
+New var:....... primes = [2, 3, 5, 23, 41, 59, 61, 73, 89]
+12:14:25.427223 line       162     want = len(primes) + 20                          # a few extra relations => several dependencies
+New var:....... want = 29
+12:14:25.427360 line       164     M = M or max(B * B, 2000)
+Modified var:.. M = 10000
+12:14:25.427570 line       165     for _ in range(max_doublings + 1):
+New var:....... _ = 0
+12:14:25.427728 line       166         Z, E = find_B_smooth_quadratic_sieve(n, factor_base, want, M)
+New var:....... Z = [-7973, -7352, -6623, -5597, -5392, -3752, -2973...53, 213, 272, 307, 458, 567, 613, 677, 823, 1250]
+New var:....... E = [[0, 1, 3, 2, 2, 0, 0, 0, 0, 1], [0, 0, 3, 2, 1,..., 0, 0, 1, 1, 0], [0, 0, 3, 0, 1, 1, 0, 1, 0, 0]]
+12:14:25.434947 line       168         if len(Z) > len(primes) + 1:
+12:14:25.435229 line       169             for F in find_dependant_subsets_mod_2(E):
+New var:....... F = [2, 4, 6]
+12:14:25.435464 line       170                 x = 1
+New var:....... x = 1
+12:14:25.435711 line       171                 total = [0] * (len(primes) + 1)
+New var:....... total = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+12:14:25.435969 line       172                 for i in F:
+New var:....... i = 2
+12:14:25.436194 line       173                     x = x * Z[i] % n
+Modified var:.. x = 2756
+12:14:25.436455 line       174                     for j, e in enumerate(E[i]):
+New var:....... j = 0
+New var:....... e = 0
+12:14:25.436721 line       175                         total[j] += e
+12:14:25.437014 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+Modified var:.. e = 1
+12:14:25.437205 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+12:14:25.437471 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 3
+12:14:25.437699 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 3, 0, 0, 0, 0, 0, 0, 0]
+12:14:25.437967 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+12:14:25.438193 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 3, 3, 0, 0, 0, 0, 0, 0]
+12:14:25.438434 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 0
+12:14:25.438650 line       175                         total[j] += e
+12:14:25.438929 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+12:14:25.439092 line       175                         total[j] += e
+12:14:25.439278 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+12:14:25.439444 line       175                         total[j] += e
+12:14:25.439655 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+12:14:25.439817 line       175                         total[j] += e
+12:14:25.440022 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+Modified var:.. e = 1
+12:14:25.440164 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 3, 3, 0, 0, 0, 0, 1, 0]
+12:14:25.440438 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+12:14:25.440660 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 3, 3, 0, 0, 0, 0, 1, 1]
+12:14:25.440872 line       174                     for j, e in enumerate(E[i]):
+12:14:25.441082 line       172                 for i in F:
+Modified var:.. i = 4
+12:14:25.441257 line       173                     x = x * Z[i] % n
+Modified var:.. x = 5363
+12:14:25.441485 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+Modified var:.. e = 0
+12:14:25.441724 line       175                         total[j] += e
+12:14:25.441986 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+12:14:25.442143 line       175                         total[j] += e
+12:14:25.442321 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 3
+12:14:25.442512 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 6, 3, 0, 0, 0, 0, 1, 1]
+12:14:25.442737 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 1
+12:14:25.442940 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 6, 4, 0, 0, 0, 0, 1, 1]
+12:14:25.443159 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 0
+12:14:25.443354 line       175                         total[j] += e
+12:14:25.443630 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 1
+12:14:25.443787 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 6, 4, 0, 1, 0, 0, 1, 1]
+12:14:25.444005 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+12:14:25.444203 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 6, 4, 0, 1, 1, 0, 1, 1]
+12:14:25.444403 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+Modified var:.. e = 0
+12:14:25.444637 line       175                         total[j] += e
+12:14:25.444897 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+12:14:25.445053 line       175                         total[j] += e
+12:14:25.445231 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+Modified var:.. e = 1
+12:14:25.445387 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 6, 4, 0, 1, 1, 0, 1, 2]
+12:14:25.445630 line       174                     for j, e in enumerate(E[i]):
+12:14:25.445832 line       172                 for i in F:
+Modified var:.. i = 6
+12:14:25.446005 line       173                     x = x * Z[i] % n
+Modified var:.. x = 101
+12:14:25.446188 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+Modified var:.. e = 0
+12:14:25.446383 line       175                         total[j] += e
+12:14:25.446646 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+Modified var:.. e = 1
+12:14:25.446825 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 6, 4, 0, 1, 1, 0, 1, 2]
+12:14:25.447043 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 0
+12:14:25.447252 line       175                         total[j] += e
+12:14:25.447535 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 2
+12:14:25.447714 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 6, 6, 0, 1, 1, 0, 1, 2]
+12:14:25.447931 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 0
+12:14:25.448140 line       175                         total[j] += e
+12:14:25.448366 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 1
+12:14:25.448544 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 6, 6, 0, 2, 1, 0, 1, 2]
+12:14:25.448760 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+12:14:25.448954 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 6, 6, 0, 2, 2, 0, 1, 2]
+12:14:25.449130 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+Modified var:.. e = 0
+12:14:25.449325 line       175                         total[j] += e
+12:14:25.449604 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+Modified var:.. e = 1
+12:14:25.449788 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 6, 6, 0, 2, 2, 0, 2, 2]
+12:14:25.450000 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+Modified var:.. e = 0
+12:14:25.450200 line       175                         total[j] += e
+12:14:25.450430 line       174                     for j, e in enumerate(E[i]):
+12:14:25.450590 line       172                 for i in F:
+12:14:25.450752 line       176                 y = 1
+New var:....... y = 1
+12:14:25.450928 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+New var:....... p = 2
+Modified var:.. e = 2
+12:14:25.451109 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 2
+12:14:25.451380 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 3
+Modified var:.. e = 6
+12:14:25.451630 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 54
+12:14:25.451879 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 5
+12:14:25.452102 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 6750
+12:14:25.452309 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 23
+Modified var:.. e = 0
+12:14:25.452563 line       178                     y = y * pow(p, e // 2, n) % n
+12:14:25.452803 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 41
+Modified var:.. e = 2
+12:14:25.452969 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 4759
+12:14:25.453193 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 59
+12:14:25.453392 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 8790
+12:14:25.453611 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 61
+Modified var:.. e = 0
+12:14:25.453814 line       178                     y = y * pow(p, e // 2, n) % n
+12:14:25.454034 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 73
+Modified var:.. e = 2
+12:14:25.454196 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 3898
+12:14:25.454469 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 89
+12:14:25.454681 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 9278
+12:14:25.454893 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+12:14:25.455066 line       179                 for g in (gcd(x - y, n), gcd(x + y, n)):
+New var:....... g = 1
+12:14:25.455241 line       180                     if 1 < g < n:
+12:14:25.455540 line       179                 for g in (gcd(x - y, n), gcd(x + y, n)):
+Modified var:.. g = 9379
+12:14:25.455708 line       180                     if 1 < g < n:
+12:14:25.455950 line       179                 for g in (gcd(x - y, n), gcd(x + y, n)):
+12:14:25.456123 line       169             for F in find_dependant_subsets_mod_2(E):
+Modified var:.. F = [1, 3, 5, 7]
+12:14:25.456315 line       170                 x = 1
+Modified var:.. x = 1
+12:14:25.456551 line       171                 total = [0] * (len(primes) + 1)
+Modified var:.. total = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+12:14:25.456822 line       172                 for i in F:
+Modified var:.. i = 1
+12:14:25.457039 line       173                     x = x * Z[i] % n
+Modified var:.. x = 2027
+12:14:25.457328 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+Modified var:.. e = 0
+12:14:25.457626 line       175                         total[j] += e
+12:14:25.457972 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+12:14:25.458159 line       175                         total[j] += e
+12:14:25.458350 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 3
+12:14:25.458556 line       175                         total[j] += e
+Modified var:.. total = [0, 0, 3, 0, 0, 0, 0, 0, 0, 0]
+12:14:25.458786 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 2
+12:14:25.458997 line       175                         total[j] += e
+Modified var:.. total = [0, 0, 3, 2, 0, 0, 0, 0, 0, 0]
+12:14:25.459236 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 1
+12:14:25.459447 line       175                         total[j] += e
+Modified var:.. total = [0, 0, 3, 2, 1, 0, 0, 0, 0, 0]
+12:14:25.459707 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 0
+12:14:25.459914 line       175                         total[j] += e
+12:14:25.460176 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+Modified var:.. e = 2
+12:14:25.460349 line       175                         total[j] += e
+Modified var:.. total = [0, 0, 3, 2, 1, 0, 2, 0, 0, 0]
+12:14:25.460607 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+Modified var:.. e = 0
+12:14:25.460806 line       175                         total[j] += e
+12:14:25.461060 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+12:14:25.461216 line       175                         total[j] += e
+12:14:25.461398 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+12:14:25.461579 line       175                         total[j] += e
+12:14:25.461805 line       174                     for j, e in enumerate(E[i]):
+12:14:25.462025 line       172                 for i in F:
+Modified var:.. i = 3
+12:14:25.462196 line       173                     x = x * Z[i] % n
+Modified var:.. x = 3471
+12:14:25.462398 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+12:14:25.462612 line       175                         total[j] += e
+12:14:25.462855 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+Modified var:.. e = 1
+12:14:25.463028 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 3, 2, 1, 0, 2, 0, 0, 0]
+12:14:25.463297 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 4
+12:14:25.463549 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 7, 2, 1, 0, 2, 0, 0, 0]
+12:14:25.463829 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 1
+12:14:25.464048 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 7, 3, 1, 0, 2, 0, 0, 0]
+12:14:25.464308 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+12:14:25.464537 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 7, 3, 2, 0, 2, 0, 0, 0]
+12:14:25.464767 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 2
+12:14:25.464972 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 7, 3, 2, 2, 2, 0, 0, 0]
+12:14:25.465217 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+Modified var:.. e = 0
+12:14:25.465451 line       175                         total[j] += e
+12:14:25.465723 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+12:14:25.465901 line       175                         total[j] += e
+12:14:25.466085 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+12:14:25.466241 line       175                         total[j] += e
+12:14:25.466439 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+12:14:25.466602 line       175                         total[j] += e
+12:14:25.466785 line       174                     for j, e in enumerate(E[i]):
+12:14:25.466964 line       172                 for i in F:
+Modified var:.. i = 5
+12:14:25.467099 line       173                     x = x * Z[i] % n
+Modified var:.. x = 4239
+12:14:25.467324 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+12:14:25.467567 line       175                         total[j] += e
+12:14:25.467778 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+12:14:25.467934 line       175                         total[j] += e
+12:14:25.468133 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+Modified var:.. e = 2
+12:14:25.468286 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 9, 3, 2, 2, 2, 0, 0, 0]
+12:14:25.468541 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 4
+12:14:25.468736 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 9, 7, 2, 2, 2, 0, 0, 0]
+12:14:25.469029 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 0
+12:14:25.469250 line       175                         total[j] += e
+12:14:25.469520 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 1
+12:14:25.469699 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 9, 7, 2, 3, 2, 0, 0, 0]
+12:14:25.469938 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+Modified var:.. e = 0
+12:14:25.470138 line       175                         total[j] += e
+12:14:25.470387 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+Modified var:.. e = 1
+12:14:25.470556 line       175                         total[j] += e
+Modified var:.. total = [0, 1, 9, 7, 2, 3, 2, 1, 0, 0]
+12:14:25.470821 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+Modified var:.. e = 0
+12:14:25.471026 line       175                         total[j] += e
+12:14:25.471279 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+12:14:25.471484 line       175                         total[j] += e
+12:14:25.471698 line       174                     for j, e in enumerate(E[i]):
+12:14:25.471826 line       172                 for i in F:
+Modified var:.. i = 7
+12:14:25.472005 line       173                     x = x * Z[i] % n
+Modified var:.. x = 4212
+12:14:25.472198 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 0
+12:14:25.472402 line       175                         total[j] += e
+12:14:25.472638 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 1
+Modified var:.. e = 1
+12:14:25.472805 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 9, 7, 2, 3, 2, 1, 0, 0]
+12:14:25.473055 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 2
+12:14:25.473271 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 10, 7, 2, 3, 2, 1, 0, 0]
+12:14:25.473503 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 3
+Modified var:.. e = 3
+12:14:25.473740 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 10, 10, 2, 3, 2, 1, 0, 0]
+12:14:25.474026 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 4
+Modified var:.. e = 0
+12:14:25.474244 line       175                         total[j] += e
+12:14:25.474532 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 5
+Modified var:.. e = 1
+12:14:25.474699 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 10, 10, 2, 4, 2, 1, 0, 0]
+12:14:25.474921 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 6
+Modified var:.. e = 0
+12:14:25.475124 line       175                         total[j] += e
+12:14:25.475352 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 7
+Modified var:.. e = 1
+12:14:25.475542 line       175                         total[j] += e
+Modified var:.. total = [0, 2, 10, 10, 2, 4, 2, 2, 0, 0]
+12:14:25.475772 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 8
+Modified var:.. e = 0
+12:14:25.475967 line       175                         total[j] += e
+12:14:25.476219 line       174                     for j, e in enumerate(E[i]):
+Modified var:.. j = 9
+12:14:25.476377 line       175                         total[j] += e
+12:14:25.476610 line       174                     for j, e in enumerate(E[i]):
+12:14:25.476777 line       172                 for i in F:
+12:14:25.476903 line       176                 y = 1
+Modified var:.. y = 1
+12:14:25.477067 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 2
+Modified var:.. e = 2
+12:14:25.477277 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 2
+12:14:25.477562 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 3
+Modified var:.. e = 10
+12:14:25.477775 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 486
+12:14:25.478002 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 5
+12:14:25.478196 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 8731
+12:14:25.478377 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 23
+Modified var:.. e = 2
+12:14:25.478605 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 3854
+12:14:25.478841 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 41
+Modified var:.. e = 4
+12:14:25.479038 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 7064
+12:14:25.479285 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 59
+Modified var:.. e = 2
+12:14:25.479507 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 4100
+12:14:25.479765 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 61
+12:14:25.479996 line       178                     y = y * pow(p, e // 2, n) % n
+Modified var:.. y = 6246
+12:14:25.480215 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 73
+Modified var:.. e = 0
+12:14:25.480445 line       178                     y = y * pow(p, e // 2, n) % n
+12:14:25.480701 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+Modified var:.. p = 89
+12:14:25.480878 line       178                     y = y * pow(p, e // 2, n) % n
+12:14:25.481081 line       177                 for p, e in zip(primes, total[1:]):  # sign column is even, so skipped
+12:14:25.481244 line       179                 for g in (gcd(x - y, n), gcd(x + y, n)):
+Modified var:.. g = 113
+12:14:25.481376 line       180                     if 1 < g < n:
+12:14:25.481635 line       181                         return g
+12:14:25.481820 return     181                         return g
+Return value:.. 113
+Elapsed time: 00:00:00.058404
